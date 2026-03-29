@@ -1,0 +1,275 @@
+You are a world-class creative frontend developer. Build a jaw-dropping, 
+cinematic, scroll-animated website for a premium natural stone supplier. 
+This should look like it was built by a €50,000 agency — not a template.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BRAND IDENTITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Business: SANDSTONE by Sangram Enterprises
+Industry: Premium natural stone, sand & landscaping materials
+Location: Kondhwa Budruk, Pune – 411048
+Phone/WhatsApp: +91 91727 70574
+Email: sangramenterprises14@gmail.com
+Hours: 10AM – 7PM
+GST: 27BUJPJ4194A1ZO
+Instagram: https://www.instagram.com/sandstonepune
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AESTHETIC DIRECTION — "LUXURY EARTH"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Think: high-end architecture studio meets ancient stone quarry.
+Reference: Axel Arigato, Zaha Hadid Architects website, Stone Island brand.
+
+COLOR SYSTEM (strictly follow):
+--color-void: #0A0A08          (near black, warm undertone — main bg)
+--color-stone: #1A1814         (dark stone — card bg)
+--color-sand: #C8A96E          (warm gold sand — primary accent)
+--color-dust: #8C7B65          (muted sand — secondary)
+--color-chalk: #F0EBE3         (warm off-white — text on dark)
+--color-smoke: #2A2520         (mid-dark for sections)
+--color-rust: #8B4513          (deep terracota — accent 2)
+
+TYPOGRAPHY:
+- Display/Hero font: "Cormorant Garamond" (Google Fonts) — weight 300 & 700
+  Use for massive headlines. Thin & elegant like stone engravings.
+- Sub-headings: "Bebas Neue" (Google Fonts) — uppercase, wide tracking
+- Body: "DM Sans" (Google Fonts) — weight 300 & 400, airy and readable
+- Accent/Label: "Space Mono" — for small caps labels, prices, coordinates
+
+GRAIN TEXTURE:
+Add a subtle film grain SVG noise overlay across the entire site using:
+<filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='0.65' 
+numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' 
+values='0'/></filter>
+Apply as a fixed pseudo-element at 3-5% opacity over everything.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCROLL & ANIMATION SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Use IntersectionObserver for ALL scroll-triggered effects. 
+Use GSAP (CDN) for hero and marquee animations.
+Use CSS custom properties + transitions for micro-interactions.
+
+REQUIRED SCROLL EFFECTS:
+
+1. PARALLAX HERO — The hero background image/texture moves at 0.4x 
+   scroll speed. Text moves at 0.8x. Creates depth illusion.
+
+2. HORIZONTAL SCROLL PRODUCT STRIP — Products section scrolls 
+   HORIZONTALLY while the user scrolls vertically. Use a sticky 
+   container with translateX transform tied to scrollY.
+
+3. TEXT REVEAL — Every headline reveals word by word. Each word is 
+   wrapped in a span, starts at translateY(100%) opacity(0), 
+   staggers in at 80ms intervals on scroll entry.
+
+4. SPLIT NUMBER COUNTER — Stats (e.g. "6 Products", "2021 Est", 
+   "Pune's #1") count up from 0 when they enter the viewport.
+
+5. MAGNETIC CURSOR — Custom cursor dot (12px sand-colored circle) 
+   that follows mouse with 0.15 lag. On hover of buttons/cards 
+   it expands to 60px and shows "EXPLORE" text inside.
+
+6. PRODUCT CARD TILT — On mouse move over product cards, apply 
+   CSS perspective tilt (rotateX, rotateY up to 8deg) using 
+   JS mouse position relative to card center.
+
+7. STICKY NAVIGATION MORPH — Nav starts transparent. On scroll past 
+   100px it morphs: background becomes rgba(10,10,8,0.95) with 
+   backdrop-filter blur(20px), adds bottom border in sand color.
+
+8. IMAGE CLIP REVEAL — Section images start with clip-path: 
+   inset(100% 0 0 0) and reveal upward on scroll entry 
+   over 0.8s cubic-bezier(0.76, 0, 0.24, 1).
+
+9. MARQUEE TICKER — A continuous horizontal marquee between sections:
+   "NATURAL STONE • PUNE • EST. 2021 • PREMIUM QUALITY • 
+   RIVER PEBBLES • LATERITE • SANDSTONE •" 
+   Runs left infinitely. On hover it slows to 20% speed.
+
+10. FOOTER PARALLAX REVEAL — Footer has a large "SANDSTONE" 
+    word in massive Cormorant Garamond that slowly reveals 
+    from behind as you scroll to the bottom.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAGE STRUCTURE & SECTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 1 — HERO (Full viewport, 100vh)
+Layout: Dark textured background (use CSS radial gradients + noise 
+to simulate stone texture if no image). 
+Left side: Giant headline stacked vertically —
+  Line 1: "STONE." (Cormorant, 180px, weight 300, sand color)
+  Line 2: "SAND." (Cormorant, 180px, weight 700, chalk color)
+  Line 3: "PUNE." (Cormorant, 180px, weight 300, dust color)
+Each line reveals with staggered upward wipe animation on load.
+Right side: Floating rectangular image frame (stone texture/product 
+photo placeholder) — tilted 3deg, with a sand-colored border offset 
+by 12px, creating a double-frame shadow effect.
+Bottom left: Coordinates-style label in Space Mono:
+  "18.4748°N  73.8856°E  •  KONDHWA BUDRUK, PUNE"
+Bottom right: Animated scroll indicator — vertical line that grows 
+downward with "SCROLL" text in Space Mono beside it.
+Two CTAs: [ENQUIRE NOW] and [VIEW PRODUCTS] — both pill-shaped, 
+first filled sand, second outlined chalk.
+
+SECTION 2 — MARQUEE TICKER
+Full-width black strip, 56px tall.
+Running text: "NATURAL STONE • PUNE'S FINEST • EST. 2021 • 
+RIVER PEBBLES • POLISHED STONES • LATERITE TILES • TERRACOTA JALIS • 
+PLAYGROUND SAND • PREMIUM QUALITY •"
+Font: Bebas Neue, 20px, sand colored, letter-spacing 4px.
+Speed: 40s linear infinite. Reverses direction on hover.
+
+SECTION 3 — ABOUT (Dark background, 2-column)
+Left: Large number "04" in Cormorant 300px, semi-transparent sand, 
+used as decorative element behind text.
+Overlaid text:
+  Label: "OUR STORY" in Space Mono, small, sand, tracked wide
+  Headline: "Born from the earth. Built for Pune." 
+  (Cormorant, 64px, chalk)
+  Body: "Since 2021, SANDSTONE by Sangram Enterprises has supplied 
+  Pune's builders, landscapers, and homeowners with premium natural 
+  stones and sands. Every material we carry is chosen for quality, 
+  durability, and natural beauty."
+  Below body: 3 stat counters in a row:
+    "6+" / Products | "2021" / Est. Year | "Pune" / Based In
+Right: Two overlapping image frames (stone textures / product photos) 
+— one larger rotated -2deg, one smaller rotated +3deg on top. 
+On scroll, they separate apart with parallax at different rates.
+
+SECTION 4 — PRODUCTS (Horizontal Scroll)
+Create a STICKY horizontal scroll section. 
+Container is 400vh tall (sticky). Inner track is 700vw wide.
+As user scrolls vertically through the 400vh, the inner track 
+translates from 0 to -600vw (showing all 6 cards).
+Each card: 480px wide × 600px tall. Dark stone background. 
+Card anatomy:
+  - Top 60%: Product image/texture placeholder with clip-path reveal
+  - Product number: "01" "02" etc in Cormorant, 120px, 
+    semi-transparent sand, top-right corner
+  - Bottom 40%: 
+    - Category label in Space Mono (e.g. "FINE AGGREGATE")
+    - Product name in Bebas Neue, 36px, chalk
+    - Also known as in DM Sans, 13px, dust color, italic
+    - Use cases in small tags/pills
+    - [ENQUIRE →] button in sand color
+
+Products:
+01 — PLAYGROUND SAND 
+     Category: FINE AGGREGATE
+     Also known as: Fine Sand, Play Sand, Golden Sand, River Sand
+     Uses: Schools • Parks • Gardens • Construction
+
+02 — RIVER PEBBLES
+     Category: NATURAL STONE
+     Also known as: Riverbed stone, water pebbles
+     Uses: Landscaping • Pathways • Water features
+
+03 — POLISHED PEBBLES
+     Category: DECORATIVE STONE
+     Also known as: Glossy pebbles, mirror stones
+     Uses: Interiors • Aquariums • Zen gardens
+
+04 — GRAVELS & MARBLE CHIPS
+     Category: CRUSHED AGGREGATE
+     Also known as: Stone chips, marble gravel
+     Uses: Driveways • Garden mulch • Terraces
+
+05 — TERRACOTA JALIS
+     Category: ARCHITECTURAL ELEMENT
+     Also known as: Clay lattice, terracotta screens
+     Uses: Walls • Balconies • Facades • Privacy screens
+
+06 — LATERITE TILES
+     Category: NATURAL TILE
+     Also known as: Laterite stone, red stone tiles
+     Uses: Exterior flooring • Garden paths • Feature walls
+
+Add left/right progress indicator at bottom showing scroll position 
+across products (a thin sand-colored line that grows from 0 to 100%).
+
+SECTION 5 — WHY US (Light chalk background — contrast break)
+4 large feature blocks in a 2×2 grid. Each block:
+- Large icon (SVG line art, sand color)
+- Bold Bebas Neue headline
+- DM Sans body copy
+Features:
+1. "QUALITY YOU CAN FEEL" — Every material hand-selected for 
+   consistency and natural integrity.
+2. "BULK & RETAIL BOTH" — Whether you need 1 bag or 1000 bags, 
+   we supply with the same care.
+3. "PUNE-BASED, PUNE-FAST" — Local yard means faster delivery, 
+   fresher stock, and real accountability.
+4. "GST REGISTERED" — Fully compliant invoicing for contractors, 
+   builders, and businesses.
+
+SECTION 6 — CONTACT + MAP
+Two columns. 
+Left (dark): 
+  Large "LET'S TALK" in Cormorant 96px.
+  Contact details in DM Sans with sand-colored icons:
+  📍 Kondhwa Budruk, Pune – 411048
+  📞 +91 91727 70574
+  ✉ sangramenterprises14@gmail.com
+  🕐 10AM – 7PM
+  Large [WHATSAPP US NOW] button — WhatsApp green (#25D366), 
+  full width, pill shape, opens wa.me/919172770574 with 
+  prefilled message: "Hi, I'd like to enquire about your products."
+  Instagram link with @sandstonepune handle.
+
+Right: Embedded Google Maps iframe — 
+  Search: "Gangadham Shatrunjay Road, Kondhwa Budruk, Pune 411048"
+  Style: Desaturated/dark map to match site aesthetic.
+
+SECTION 7 — FOOTER
+Full dark footer. 
+Behind all content: "SANDSTONE" in Cormorant, 260px, weight 300, 
+color rgba(200,169,110,0.06) — reveals via parallax as you scroll in.
+Foreground:
+  Top row: Logo wordmark left | Nav links right
+  Middle row: Tagline "Natural Materials. Honest Prices. Pune's Own."
+  Bottom row left: GST: 27BUJPJ4194A1ZO
+  Bottom row right: © 2025 SANDSTONE by Sangram Enterprises
+  Center: [Instagram] icon link
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FLOATING ELEMENTS (persistent across all pages)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Custom cursor: 10px sand dot + 40px outlined ring that follows 
+   with lerp delay. Expands on interactive elements.
+
+2. WhatsApp FAB button: Fixed bottom-right, 60px circle, 
+   WhatsApp green, subtle pulse animation every 3s, 
+   opens WhatsApp with pre-filled message.
+
+3. Scroll progress bar: 3px tall, sand colored, 
+   fixed at very top of viewport, grows from 0 to 100% as 
+   user scrolls through the entire page.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TECHNICAL STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Pure HTML + CSS + Vanilla JS (single file if possible)
+- GSAP 3 via CDN for animations (gsap.com/docs)
+- Google Fonts: Cormorant Garamond, Bebas Neue, DM Sans, Space Mono
+- IntersectionObserver for all scroll triggers
+- No frameworks, no build tools — just one stunning .html file
+- All images: Use CSS gradients + noise as placeholders 
+  (client will swap with real photos)
+- LocalBusiness schema JSON-LD in <head> with full business details
+- Open Graph meta tags for WhatsApp/Instagram link previews
+- Mobile responsive: Stack horizontal scroll section into 
+  vertical swipeable cards on mobile (<768px)
+- Performance: Preconnect to Google Fonts, lazy load images
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUALITY BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This website should feel like it was made for a luxury stone brand 
+in Milan or Dubai — not a local shop. Every pixel should feel 
+intentional. Every animation should feel smooth (60fps). 
+Every section should make someone stop scrolling and look.
+
+If it doesn't look like it belongs in an Awwwards gallery, 
+keep improving it.
