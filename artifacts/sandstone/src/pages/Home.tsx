@@ -397,7 +397,9 @@ export default function Home() {
 
       {/* SECTION 1 — HERO */}
       <section className="hero-section" ref={heroRef}>
-        <div ref={heroBgRef} className="hero-bg" />
+        <div ref={heroBgRef} className="hero-bg">
+          <img src="/hero-bg.png" alt="" className="hero-bg-img" />
+        </div>
         <div ref={heroTextRef} className="hero-content">
           <div className="hero-left">
             <div className="hero-headline">
@@ -422,7 +424,7 @@ export default function Home() {
           <div className="hero-right">
             <div className="hero-frame-outer">
               <div className="hero-frame-inner">
-                <div className="hero-frame-texture" />
+                <img src="/hero-frame.png" alt="Premium natural stone" className="hero-frame-img" />
               </div>
             </div>
           </div>
@@ -488,8 +490,12 @@ export default function Home() {
             </div>
           </div>
           <div className="about-right">
-            <div className="about-img-1 clip-reveal" />
-            <div className="about-img-2 clip-reveal" />
+            <div className="about-img-1 clip-reveal">
+              <img src="/about-img1.png" alt="Premium stone materials" className="about-img" />
+            </div>
+            <div className="about-img-2 clip-reveal">
+              <img src="/about-img2.png" alt="Natural stone detail" className="about-img" />
+            </div>
           </div>
         </div>
       </section>
