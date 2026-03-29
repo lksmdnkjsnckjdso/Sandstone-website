@@ -13,7 +13,7 @@ const PRODUCTS = [
     name: "PLAYGROUND SAND",
     aka: "Fine Sand, Play Sand, Golden Sand, River Sand",
     uses: ["Schools", "Parks", "Gardens", "Construction"],
-    gradient: "radial-gradient(ellipse at 30% 70%, #C8A96E22 0%, #1A1814 60%), linear-gradient(135deg, #2A2520 0%, #1A1814 100%)",
+    image: "/products/playground-sand.png",
   },
   {
     id: "02",
@@ -21,7 +21,7 @@ const PRODUCTS = [
     name: "RIVER PEBBLES",
     aka: "Riverbed stone, water pebbles",
     uses: ["Landscaping", "Pathways", "Water features"],
-    gradient: "radial-gradient(ellipse at 70% 30%, #8C7B6522 0%, #1A1814 60%), linear-gradient(225deg, #2A2520 0%, #0A0A08 100%)",
+    image: "/products/river-pebbles.png",
   },
   {
     id: "03",
@@ -29,7 +29,7 @@ const PRODUCTS = [
     name: "POLISHED PEBBLES",
     aka: "Glossy pebbles, mirror stones",
     uses: ["Interiors", "Aquariums", "Zen gardens"],
-    gradient: "radial-gradient(ellipse at 50% 50%, #C8A96E18 0%, #1A1814 55%), linear-gradient(180deg, #1A1814 0%, #2A2520 100%)",
+    image: "/products/polished-pebbles.png",
   },
   {
     id: "04",
@@ -37,7 +37,7 @@ const PRODUCTS = [
     name: "GRAVELS & MARBLE CHIPS",
     aka: "Stone chips, marble gravel",
     uses: ["Driveways", "Garden mulch", "Terraces"],
-    gradient: "radial-gradient(ellipse at 20% 80%, #8B451322 0%, #1A1814 60%), linear-gradient(315deg, #2A2520 0%, #0A0A08 100%)",
+    image: "/products/marble-chips.png",
   },
   {
     id: "05",
@@ -45,7 +45,7 @@ const PRODUCTS = [
     name: "TERRACOTA JALIS",
     aka: "Clay lattice, terracotta screens",
     uses: ["Walls", "Balconies", "Facades", "Privacy screens"],
-    gradient: "radial-gradient(ellipse at 80% 20%, #8B451328 0%, #1A1814 60%), linear-gradient(45deg, #1A1814 0%, #2A2520 100%)",
+    image: "/products/terracota-jalis.png",
   },
   {
     id: "06",
@@ -53,7 +53,7 @@ const PRODUCTS = [
     name: "LATERITE TILES",
     aka: "Laterite stone, red stone tiles",
     uses: ["Exterior flooring", "Garden paths", "Feature walls"],
-    gradient: "radial-gradient(ellipse at 40% 60%, #C8A96E1A 0%, #1A1814 60%), linear-gradient(270deg, #2A2520 0%, #0A0A08 100%)",
+    image: "/products/laterite-tiles.png",
   },
 ];
 
@@ -515,12 +515,14 @@ export default function Home() {
                 className="product-card"
                 style={{ transition: "transform 0.3s ease" }}
               >
-                <div
-                  className="product-image"
-                  style={{ background: product.gradient }}
-                >
+                <div className="product-image">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="product-img"
+                  />
                   <div className="product-num">{product.id}</div>
-                  <div className="product-texture-lines" />
+                  <div className="product-img-overlay" />
                 </div>
                 <div className="product-info">
                   <div className="product-category">{product.category}</div>
