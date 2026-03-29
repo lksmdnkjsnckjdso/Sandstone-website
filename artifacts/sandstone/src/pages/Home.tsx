@@ -359,7 +359,7 @@ export default function Home() {
 
       {/* WhatsApp FAB */}
       <a
-        href="https://wa.me/919172770574?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
+        href="https://wa.me/917744977150?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-fab"
@@ -385,7 +385,7 @@ export default function Home() {
           <a href="#why-us">Why Us</a>
           <a href="#contact">Contact</a>
           <a
-            href="https://wa.me/919172770574?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
+            href="https://wa.me/917744977150?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
             target="_blank"
             rel="noopener noreferrer"
             className="nav-cta"
@@ -409,7 +409,7 @@ export default function Home() {
             </div>
             <div className="hero-ctas">
               <a
-                href="https://wa.me/919172770574?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
+                href="https://wa.me/917744977150?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-sand"
@@ -544,7 +544,7 @@ export default function Home() {
                     ))}
                   </div>
                   <a
-                    href="https://wa.me/919172770574?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
+                    href="https://wa.me/917744977150?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="product-enquire"
@@ -635,11 +635,11 @@ export default function Home() {
           <div className="contact-details">
             <div className="contact-item">
               <span className="contact-icon">📍</span>
-              <span>Kondhwa Budruk, Pune – 411048</span>
+              <span>Gangadham Shatrunjay Road, Anand Tirth Nagar, Kondhwa Budruk, Pune – 411048</span>
             </div>
             <div className="contact-item">
               <span className="contact-icon">📞</span>
-              <a href="tel:+919172770574">+91 91727 70574</a>
+              <a href="tel:+917744977150">+91 77449 77150</a>
             </div>
             <div className="contact-item">
               <span className="contact-icon">✉</span>
@@ -653,7 +653,7 @@ export default function Home() {
             </div>
           </div>
           <a
-            href="https://wa.me/919172770574?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
+            href="https://wa.me/917744977150?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-btn"
@@ -681,7 +681,7 @@ export default function Home() {
         <div className="contact-right">
           <iframe
             title="SANDSTONE Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.4637!2d73.8856!3d18.4748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eabd!2sKondhwa+Budruk%2C+Pune%2C+Maharashtra+411048!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin&style=feature:all|element:geometry|color:0x1a1814&style=feature:water|element:geometry|color:0x0a0a08"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.4637!2d73.88560!3d18.47480!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDI4JzI5LjMiTiA3M8KwNTMnMDguMiJF!5e0!3m2!1sen!2sin!4v1&q=Gangadham+Shatrunjay+Road%2C+Anand+Tirth+Nagar%2C+Kondhwa+Budruk%2C+Pune+411048"
             width="100%"
             height="100%"
             style={{ border: 0, filter: "grayscale(80%) contrast(1.2) brightness(0.7)" }}
